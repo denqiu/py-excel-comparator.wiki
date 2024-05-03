@@ -14,7 +14,7 @@
             await asyncio.sleep(0)
             func()
     </pre>
-    * **B)** <code>await asyncio.sleep(0.1)</code> causes <code>asyncio.gather/asyncio.wait</code> to run <code>async</code> functions asynchronously.
+    * **B)** <code>await asyncio.sleep(0.1)</code> cause <code>asyncio.gather/asyncio.wait</code> to run <code>async</code> functions asynchronously.
     <pre>
         async def test_2():
             # func is executed asynchronously
