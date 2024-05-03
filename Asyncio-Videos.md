@@ -1,7 +1,7 @@
 1. Observations between asyncio and threading behavior. See video: [Asyncio Behaviors](https://drive.google.com/file/d/1d77uQaF9NA2C7tM17xQf292gZKl648iu/view?usp=drive_link).
     * Threading behavior is the asynchronous behavior that I want but there is too much overhead (roughly 80 seconds vs 1000 seconds).
     * This is the normal behavior in JavaScript when a function defined asynchronously is called synchronously. However, in Python, the function returns a coroutine and does not run.
-1. Working with threads helped me fix this issue: Due to the way threads behave, they were sharing class variables that are supposed to be restricted to functions. The class variables were not reset and threw errors. The comparator module was refactored and classes were converted to functions.
+1. Fixed an issue where class variables were not reset after working with threads: https://github.com/denqiu/py-excel-comparator/issues/30.
 1. Turns out I do not need to deal with threads. <code>asyncio.gather/asyncio.wait</code> are enough. But I observed weird behaviors:
     * **A)** If all code in <code>async</code> functions (that are provided to <code>asyncio.gather/asyncio.wait</code>) are synchronous and/or contain <code>await asyncio.sleep(0)</code>, they cause <code>asyncio.gather/asyncio.wait</code> to run <code>async</code> functions synchronously.
     <pre>
