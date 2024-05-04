@@ -5,7 +5,8 @@ Completed testing comparator functions on how long it takes to complete. Each fu
 
 Excel files used has roughly 42,000 rows and 47,000 rows.
 
-* A) Fastest function takes milliseconds to complete. From fastest to slowest: Suppliers (130 ms), Parameters (230 ms), Test Groups (330 ms). 
+* A) Fastest function takes milliseconds to complete. From fastest to slowest: Suppliers (130 ms), Parameters (230 ms), Test Groups (330 ms).
+    * Note: [BSOD issue](https://github.com/denqiu/py-excel-comparator/issues/31)
 * B) Fast function takes a few minutes to complete. From fastest to slowest: Suppliers (1 min), Test Groups (4 min), Parameters (5 min).
 * C) Slow pandas function can take from a few minutes to roughly half an hour to complete. From fastest to slowest: Suppliers (4 min), Test Groups (17-18 min), Parameters (20-25 min).
 * D) Slow json function takes roughly 15-18 minutes to complete. It's fairly consistent across all 3 types of lookup columns.
